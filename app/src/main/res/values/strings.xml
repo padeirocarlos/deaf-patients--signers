@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All patient-facing meaning is carried by sign-language video and pictures.
+     This text is a Portuguese subtitle or a nurse-screen label only
+     (constitution sections 1 and 3). Nurse labels are five words or fewer. -->
+<resources>
+    <string name="app_name">Ponte de Sinais</string>
+
+    <!-- Home (nurse) -->
+    <string name="home_tagline">Ponte de Sinais</string>
+    <string name="home_start_cards">Perguntas em vídeo</string>
+    <string name="home_start_interpreter">Intérprete ao vivo</string>
+
+    <!-- Card screen -->
+    <string name="replay">Repetir vídeo</string>
+    <string name="back">Anterior</string>
+    <string name="interpreter">Intérprete</string>
+    <string name="finish">Terminar</string>
+    <string name="end_session">Terminar e apagar</string>
+    <string name="summary_title">Resumo</string>
+    <string name="video_placeholder">Vídeo em Língua de Sinais</string>
+    <string name="video_pending">Vídeo por gravar</string>
+    <string name="next">Seguinte</string>
+
+    <!-- Answer screens -->
+    <string name="confirm">Pronto</string>
+    <string name="change_unit">Mudar</string>
+    <string name="take_photo">Tirar foto</string>
+    <string name="retake_photo">Repetir foto</string>
+
+    <!-- End -->
+    <string name="end_done">Sessão terminada</string>
+    <string name="end_cleared">Respostas apagadas</string>
+    <string name="home_return">Início</string>
+
+    <!-- Kiosk exit (staff) -->
+    <string name="kiosk_exit_title">Sair do modo quiosque?</string>
+    <string name="kiosk_exit_message">Só o pessoal da unidade deve sair.</string>
+    <string name="kiosk_exit_confirm">Sair</string>
+    <string name="cancel">Cancelar</string>
+</resources>

@@ -1,0 +1,301 @@
+{
+  "version": "0.1.0",
+  "note": "Draft. Every card and flag needs a Deaf review and a clinical check before patients see it.",
+  "option_sets": {
+    "yes_no": [
+      { "id": "sim", "label_pt": "Sim", "icon": "check", "color": "green" },
+      { "id": "nao", "label_pt": "Não", "icon": "close", "color": "red" }
+    ],
+    "yes_no_unknown": [
+      { "id": "sim", "label_pt": "Sim", "icon": "check", "color": "green" },
+      { "id": "nao", "label_pt": "Não", "icon": "close", "color": "red" },
+      { "id": "nao_sei", "label_pt": "Não sei", "icon": "help", "color": "gray" }
+    ],
+    "body_parts": [
+      { "id": "cabeca", "label_pt": "Cabeça", "color": "neutral" },
+      { "id": "peito", "label_pt": "Peito", "color": "neutral" },
+      { "id": "abdomen", "label_pt": "Abdómen", "color": "neutral" },
+      { "id": "braco", "label_pt": "Braço", "color": "neutral" },
+      { "id": "perna", "label_pt": "Perna", "color": "neutral" }
+    ],
+    "time_units": [
+      { "id": "horas", "label_pt": "Horas", "icon": "schedule", "color": "neutral" },
+      { "id": "dias", "label_pt": "Dias", "icon": "today", "color": "neutral" },
+      { "id": "semanas", "label_pt": "Semanas", "icon": "date_range", "color": "neutral" },
+      { "id": "meses", "label_pt": "Meses", "icon": "calendar_month", "color": "neutral" }
+    ],
+    "pain_scale": [
+      { "id": "0", "label_pt": "0", "icon": "sentiment_very_satisfied", "color": "neutral" },
+      { "id": "2", "label_pt": "2", "icon": "sentiment_satisfied", "color": "neutral" },
+      { "id": "4", "label_pt": "4", "icon": "sentiment_neutral", "color": "neutral" },
+      { "id": "6", "label_pt": "6", "icon": "sentiment_dissatisfied", "color": "neutral" },
+      { "id": "8", "label_pt": "8", "icon": "sentiment_very_dissatisfied", "color": "neutral" },
+      { "id": "10", "label_pt": "10", "icon": "sick", "color": "neutral" }
+    ]
+  },
+  "cards": [
+    {
+      "id": "card_01", "order": 1, "group": "start", "type": "yes_no",
+      "text_pt": "Olá, sou enfermeiro(a). Vou fazer perguntas com este tablet. Está bem?",
+      "text_en": "Hello, I'm a nurse. I'll ask questions with this tablet. OK?",
+      "summary_label_pt": "Aceita usar o tablet",
+      "video": "videos/card_01.mp4", "options": "yes_no", "status": "script_draft"
+    },
+    {
+      "id": "card_02", "order": 2, "group": "start", "type": "yes_no",
+      "text_pt": "Quer um intérprete por vídeo?",
+      "text_en": "Do you want a video interpreter?",
+      "summary_label_pt": "Pediu intérprete",
+      "video": "videos/card_02.mp4", "options": "yes_no",
+      "action": { "when": ["sim"], "do": "start_live_call" },
+      "status": "script_draft"
+    },
+    {
+      "id": "card_03", "order": 3, "group": "start", "type": "yes_no",
+      "text_pt": "Veio com alguém que fala língua de sinais?",
+      "text_en": "Did you come with someone who signs?",
+      "summary_label_pt": "Acompanhante que sinaliza",
+      "video": "videos/card_03.mp4", "options": "yes_no", "status": "script_draft"
+    },
+    {
+      "id": "card_04", "order": 4, "group": "main_complaint", "type": "body_map",
+      "text_pt": "Onde sente dor ou o problema?",
+      "text_en": "Where is the pain or problem?",
+      "summary_label_pt": "Local da dor",
+      "video": "videos/card_04.mp4", "options": "body_parts", "status": "script_draft"
+    },
+    {
+      "id": "card_05", "order": 5, "group": "main_complaint", "type": "time",
+      "text_pt": "Desde quando?",
+      "text_en": "Since when?",
+      "summary_label_pt": "Desde",
+      "video": "videos/card_05.mp4", "options": "time_units", "status": "script_draft"
+    },
+    {
+      "id": "card_06", "order": 6, "group": "main_complaint", "type": "scale",
+      "text_pt": "Quanta dor sente?",
+      "text_en": "How strong is the pain?",
+      "summary_label_pt": "Intensidade da dor (0 a 10)",
+      "video": "videos/card_06.mp4", "options": "pain_scale",
+      "flags": [
+        { "when": ["8", "10"], "level": "warning", "text_pt": "Dor forte referida." }
+      ],
+      "status": "script_draft"
+    },
+    {
+      "id": "card_07", "order": 7, "group": "main_complaint", "type": "choice",
+      "text_pt": "A dor é constante ou vai e vem?",
+      "text_en": "Constant, or comes and goes?",
+      "summary_label_pt": "Tipo de dor",
+      "video": "videos/card_07.mp4",
+      "options": [
+        { "id": "constante", "label_pt": "Constante", "icon": "horizontal_rule", "color": "neutral" },
+        { "id": "vai_e_vem", "label_pt": "Vai e vem", "icon": "waves", "color": "neutral" }
+      ],
+      "status": "script_draft"
+    },
+    {
+      "id": "card_08", "order": 8, "group": "main_complaint", "type": "yes_no",
+      "text_pt": "Já teve isto antes?",
+      "text_en": "Have you had this before?",
+      "summary_label_pt": "Já teve antes",
+      "video": "videos/card_08.mp4", "options": "yes_no", "status": "script_draft"
+    },
+    {
+      "id": "card_09", "order": 9, "group": "symptoms", "type": "yes_no",
+      "text_pt": "Tem febre?",
+      "text_en": "Do you have a fever?",
+      "summary_label_pt": "Febre",
+      "video": "videos/card_09.mp4", "options": "yes_no_unknown",
+      "flags": [
+        { "when": ["sim"], "level": "warning", "text_pt": "Febre referida: medir a temperatura." }
+      ],
+      "status": "script_draft"
+    },
+    {
+      "id": "card_10", "order": 10, "group": "symptoms", "type": "yes_no",
+      "text_pt": "Tem tosse?",
+      "text_en": "Do you have a cough?",
+      "summary_label_pt": "Tosse",
+      "video": "videos/card_10.mp4", "options": "yes_no", "status": "script_draft"
+    },
+    {
+      "id": "card_11", "order": 11, "group": "symptoms", "type": "yes_no",
+      "text_pt": "Tem vómitos?",
+      "text_en": "Are you vomiting?",
+      "summary_label_pt": "Vómitos",
+      "video": "videos/card_11.mp4", "options": "yes_no", "status": "script_draft"
+    },
+    {
+      "id": "card_12", "order": 12, "group": "symptoms", "type": "yes_no",
+      "text_pt": "Tem diarreia?",
+      "text_en": "Do you have diarrhoea?",
+      "summary_label_pt": "Diarreia",
+      "video": "videos/card_12.mp4", "options": "yes_no", "status": "script_draft"
+    },
+    {
+      "id": "card_13", "order": 13, "group": "symptoms", "type": "yes_no",
+      "text_pt": "Tem dificuldade em respirar?",
+      "text_en": "Is it hard to breathe?",
+      "summary_label_pt": "Dificuldade em respirar",
+      "video": "videos/card_13.mp4", "options": "yes_no",
+      "flags": [
+        { "when": ["sim"], "level": "urgent", "text_pt": "Dificuldade em respirar: avaliar já." }
+      ],
+      "status": "script_draft"
+    },
+    {
+      "id": "card_14", "order": 14, "group": "symptoms", "type": "yes_no",
+      "text_pt": "Tem sangramento?",
+      "text_en": "Are you bleeding?",
+      "summary_label_pt": "Sangramento",
+      "video": "videos/card_14.mp4", "options": "yes_no",
+      "follow_up": { "when": ["sim"], "type": "body_map", "options": "body_parts", "summary_label_pt": "Local do sangramento" },
+      "flags": [
+        { "when": ["sim"], "level": "urgent", "text_pt": "Sangramento referido: avaliar já." }
+      ],
+      "status": "script_draft"
+    },
+    {
+      "id": "card_15", "order": 15, "group": "symptoms", "type": "yes_no",
+      "text_pt": "Sente tonturas ou desmaiou?",
+      "text_en": "Dizzy, or did you faint?",
+      "summary_label_pt": "Tonturas ou desmaio",
+      "video": "videos/card_15.mp4", "options": "yes_no",
+      "flags": [
+        { "when": ["sim"], "level": "warning", "text_pt": "Tonturas ou desmaio referidos." }
+      ],
+      "status": "script_draft"
+    },
+    {
+      "id": "card_16", "order": 16, "group": "symptoms", "type": "yes_no",
+      "text_pt": "Tem manchas ou comichão na pele?",
+      "text_en": "Rash or itching?",
+      "summary_label_pt": "Manchas ou comichão",
+      "video": "videos/card_16.mp4", "options": "yes_no", "status": "script_draft"
+    },
+    {
+      "id": "card_17", "order": 17, "group": "history", "type": "yes_no",
+      "text_pt": "Está a tomar algum medicamento?",
+      "text_en": "Are you taking any medicine?",
+      "summary_label_pt": "Toma medicamentos",
+      "video": "videos/card_17.mp4", "options": "yes_no",
+      "follow_up": { "when": ["sim"], "type": "photo", "summary_label_pt": "Foto do medicamento" },
+      "status": "script_draft"
+    },
+    {
+      "id": "card_18", "order": 18, "group": "history", "type": "yes_no",
+      "text_pt": "É alérgico a algum medicamento?",
+      "text_en": "Are you allergic to any medicine?",
+      "summary_label_pt": "Alergia a medicamentos",
+      "video": "videos/card_18.mp4", "options": "yes_no_unknown",
+      "flags": [
+        { "when": ["sim"], "level": "warning", "text_pt": "Alergia a medicamento: confirmar com intérprete antes de receitar." },
+        { "when": ["nao_sei"], "level": "warning", "text_pt": "Alergia desconhecida: confirmar com intérprete antes de receitar." }
+      ],
+      "status": "script_draft"
+    },
+    {
+      "id": "card_19", "order": 19, "group": "history", "type": "choice", "multiple": true,
+      "text_pt": "Tem alguma doença crónica?",
+      "text_en": "Do you have a long-term illness?",
+      "summary_label_pt": "Doenças crónicas",
+      "video": "videos/card_19.mp4",
+      "options": [
+        { "id": "diabetes", "label_pt": "Diabetes", "icon": "bloodtype", "color": "neutral" },
+        { "id": "tensao_alta", "label_pt": "Tensão alta", "icon": "monitor_heart", "color": "neutral" },
+        { "id": "hiv", "label_pt": "HIV", "icon": "medication", "color": "neutral" },
+        { "id": "asma", "label_pt": "Asma", "icon": "air", "color": "neutral" },
+        { "id": "outra", "label_pt": "Outra", "icon": "more_horiz", "color": "neutral" },
+        { "id": "nenhuma", "label_pt": "Nenhuma", "icon": "close", "color": "red" }
+      ],
+      "status": "script_draft"
+    },
+    {
+      "id": "card_20", "order": 20, "group": "history", "type": "yes_no",
+      "text_pt": "Pode estar grávida?",
+      "text_en": "Could you be pregnant?",
+      "summary_label_pt": "Possível gravidez",
+      "video": "videos/card_20.mp4", "options": "yes_no_unknown",
+      "flags": [
+        { "when": ["sim", "nao_sei"], "level": "warning", "text_pt": "Possível gravidez: ter em conta antes de receitar." }
+      ],
+      "status": "script_draft"
+    },
+    {
+      "id": "card_21", "order": 21, "group": "history", "type": "time",
+      "text_pt": "Quando foi a última menstruação?",
+      "text_en": "When was your last period?",
+      "summary_label_pt": "Última menstruação (há quanto tempo)",
+      "video": "videos/card_21.mp4", "options": "time_units", "status": "script_draft"
+    },
+    {
+      "id": "card_22", "order": 22, "group": "history", "type": "yes_no",
+      "text_pt": "Comeu ou bebeu hoje?",
+      "text_en": "Have you eaten or drunk today?",
+      "summary_label_pt": "Comeu ou bebeu hoje",
+      "video": "videos/card_22.mp4", "options": "yes_no", "status": "script_draft"
+    },
+    {
+      "id": "card_23", "order": 23, "group": "history", "type": "number",
+      "text_pt": "Quantos anos tem?",
+      "text_en": "How old are you?",
+      "summary_label_pt": "Idade",
+      "video": "videos/card_23.mp4", "status": "script_draft"
+    },
+    {
+      "id": "card_24", "order": 24, "group": "instructions", "type": "instruction",
+      "text_pt": "Vamos medir a temperatura e a tensão.",
+      "text_en": "We will check your temperature and blood pressure.",
+      "video": "videos/card_24.mp4", "status": "script_draft"
+    },
+    {
+      "id": "card_25", "order": 25, "group": "instructions", "type": "instruction",
+      "text_pt": "Precisa de fazer análises. Vá ao laboratório.",
+      "text_en": "You need tests. Go to the laboratory.",
+      "video": "videos/card_25.mp4", "status": "script_draft"
+    },
+    {
+      "id": "card_26", "order": 26, "group": "instructions", "type": "instruction",
+      "text_pt": "Espere aqui. Vamos chamá-lo(a) mostrando este número.",
+      "text_en": "Wait here. We'll call you by showing this number.",
+      "video": "videos/card_26.mp4",
+      "nurse_inputs": [ { "id": "numero", "label_pt": "Número de chamada" } ],
+      "status": "script_draft"
+    },
+    {
+      "id": "card_27", "order": 27, "group": "instructions", "type": "instruction",
+      "text_pt": "Tome este medicamento __ vezes por dia, durante __ dias.",
+      "text_en": "Take this medicine __ times a day for __ days.",
+      "video": "videos/card_27.mp4",
+      "nurse_inputs": [
+        { "id": "vezes", "label_pt": "Vezes por dia" },
+        { "id": "dias", "label_pt": "Dias" }
+      ],
+      "status": "script_draft"
+    },
+    {
+      "id": "card_28", "order": 28, "group": "instructions", "type": "instruction",
+      "text_pt": "Volte cá daqui a __ dias.",
+      "text_en": "Come back in __ days.",
+      "video": "videos/card_28.mp4",
+      "nurse_inputs": [ { "id": "dias", "label_pt": "Dias" } ],
+      "status": "script_draft"
+    },
+    {
+      "id": "card_29", "order": 29, "group": "instructions", "type": "instruction",
+      "text_pt": "Se piorar, volte imediatamente.",
+      "text_en": "If it gets worse, come back immediately.",
+      "video": "videos/card_29.mp4", "status": "script_draft"
+    },
+    {
+      "id": "card_30", "order": 30, "group": "closing", "type": "yes_no",
+      "text_pt": "Tem alguma pergunta?",
+      "text_en": "Do you have any questions?",
+      "summary_label_pt": "Tem perguntas",
+      "video": "videos/card_30.mp4", "options": "yes_no",
+      "action": { "when": ["sim"], "do": "start_live_call" },
+      "status": "script_draft"
+    }
+  ]
+}

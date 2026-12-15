@@ -1,0 +1,16 @@
+# Android / Gradle build output
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.kotlin/
+
+# Generated: cards.json and videos are copied into assets at build time from /content
+app/src/main/assets/content/
+app/src/main/assets/videos/
+
+# Keystores and secrets
+*.jks
+*.keystore

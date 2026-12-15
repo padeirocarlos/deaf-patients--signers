@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ponte de Sinais cards",
+  "description": "Rules that content/cards.json must follow. See specs/001-video-cards/spec.md section 7.",
+  "type": "object",
+  "required": ["version", "option_sets", "cards"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string" },
+    "note": { "type": "string" },
+    "option_sets": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/option_list" }
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/card" }
+    }
+  },
+  "$defs": {
+    "option": {
+      "type": "object",
+      "required": ["id", "label_pt", "color"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "label_pt": { "type": "string", "maxLength": 20 },
+        "icon": { "type": "string", "description": "Material Symbols icon name" },
+        "color": { "enum": ["green", "red", "gray", "neutral"] }
+      }
+    },
+    "option_list": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": { "$ref": "#/$defs/option" }
+    },
+    "options_field": {
+      "description": "The name of an option set, or a list of options for this card only",
+      "oneOf": [
+        { "type": "string" },
+        { "$ref": "#/$defs/option_list" }
+      ]
+    },
+    "answer_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "card": {
+      "type": "object",
+      "required": ["id", "order", "group", "type", "text_pt", "text_en", "video", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^card_[0-9]{2,}$" },
+        "order": { "type": "integer", "minimum": 1 },
+        "group": { "enum": ["start", "main_complaint", "symptoms", "history", "instructions", "closing"] },
+        "type": { "enum": ["yes_no", "choice", "time", "scale", "body_map", "number", "photo", "instruction"] },
+        "multiple": { "type": "boolean", "description": "choice only: patient may pick several" },
+        "text_pt": { "type": "string", "maxLength": 120 },
+        "text_en": { "type": "string" },
+        "summary_label_pt": { "type": "string", "maxLength": 40 },
+        "video": { "type": "string", "pattern": "^videos/[a-z0-9_]+\\.mp4$" },
+        "options": { "$ref": "#/$defs/options_field" },
+        "follow_up": {
+          "type": "object",
+          "required": ["when", "type", "summary_label_pt"],
+          "additionalProperties": false,
+          "properties": {
+            "when": { "$ref": "#/$defs/answer_ids" },
+            "type": { "enum": ["body_map", "photo", "number", "time", "choice"] },
+            "options": { "$ref": "#/$defs/options_field" },
+            "summary_label_pt": { "type": "string", "maxLength": 40 }
+          }
+        },
+        "action": {
+          "type": "object",
+          "required": ["when", "do"],
+          "additionalProperties": false,
+          "properties": {
+            "when": { "$ref": "#/$defs/answer_ids" },
+            "do": { "enum": ["start_live_call"] }
+          }
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["when", "level", "text_pt"],
+            "additionalProperties": false,
+            "properties": {
+              "when": { "$ref": "#/$defs/answer_ids" },
+              "level": { "enum": ["warning", "urgent"] },
+              "text_pt": { "type": "string", "maxLength": 100 }
+            }
+          }
+        },
+        "show_if": {
+          "description": "Show this card only when an earlier card got one of these answers",
+          "type": "object",
+          "required": ["card", "answer_in"],
+          "additionalProperties": false,
+          "properties": {
+            "card": { "type": "string", "pattern": "^card_[0-9]{2,}$" },
+            "answer_in": { "$ref": "#/$defs/answer_ids" }
+          }
+        },
+        "nurse_inputs": {
+          "description": "instruction only: numbers the nurse fills in, one per __ in text_pt",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label_pt"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+              "label_pt": { "type": "string", "maxLength": 30 }
+            }
+          }
+        },
+        "status": { "enum": ["script_draft", "recorded", "deaf_review_done", "clinically_checked", "in_app"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "enum": ["yes_no", "choice", "time", "scale", "body_map"] } } },
+          "then": { "required": ["options"] }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["number", "photo", "instruction"] } } },
+          "then": { "not": { "required": ["options"] } }
+        },
+        {
+          "if": { "properties": { "type": { "not": { "const": "instruction" } } } },
+          "then": { "required": ["summary_label_pt"] }
+        }
+      ]
+    }
+  }
+}
